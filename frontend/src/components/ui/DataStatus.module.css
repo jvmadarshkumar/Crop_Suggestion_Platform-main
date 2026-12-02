@@ -1,0 +1,84 @@
+.status {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.row,
+.message {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.message,
+.checking {
+  color: var(--color-neutral-600);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+}
+
+.about,
+.details summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  color: var(--color-brand-700);
+  font-size: var(--font-size-sm);
+  font-weight: 650;
+}
+
+.about {
+  text-decoration: none;
+}
+
+.about:hover {
+  text-decoration: underline;
+}
+
+.details {
+  border-top: 1px solid var(--color-neutral-200);
+}
+
+.details summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.details summary::-webkit-details-marker {
+  display: none;
+}
+
+.details summary svg {
+  transition: transform var(--transition-ui);
+}
+
+.details[open] summary svg {
+  transform: rotate(90deg);
+}
+
+.definition {
+  display: grid;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+  color: var(--color-neutral-700);
+  font-size: var(--font-size-sm);
+}
+
+.definition dt {
+  font-weight: 650;
+}
+
+.definition dd {
+  margin: 0 0 var(--space-2);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 36rem) {
+  .definition {
+    grid-template-columns: 8rem minmax(0, 1fr);
+  }
+}
+

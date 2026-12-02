@@ -1,0 +1,173 @@
+.dashboard {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.statusRow {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.instructions,
+.profile,
+.explore {
+  min-width: 0;
+}
+
+.instructions h2,
+.explore h2,
+.profileHeader h2 {
+  margin: 0 0 var(--space-3);
+  color: var(--color-brand-800);
+  font-size: var(--font-size-lg);
+}
+
+.steps,
+.tools {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-md);
+  background: var(--color-neutral-0);
+  color: var(--color-neutral-900);
+  font-size: var(--font-size-sm);
+  font-weight: 650;
+}
+
+.stepNumber,
+.profileIcon,
+.toolIcon,
+.privacyIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  background: var(--color-brand-100);
+  color: var(--color-brand-800);
+  font-size: var(--font-size-lg);
+}
+
+.stepNumber {
+  width: 2rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-sm);
+}
+
+.workspace {
+  display: grid;
+  align-items: start;
+  gap: var(--space-5);
+}
+
+.profile {
+  padding: clamp(1rem, 2.4vw, 1.75rem);
+  scroll-margin-top: 5rem;
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-lg);
+  background: var(--color-neutral-0);
+  box-shadow: var(--shadow-sm);
+}
+
+.profileHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-neutral-200);
+}
+
+.profileHeader h2 {
+  margin-bottom: var(--space-1);
+  font-size: var(--font-size-xl);
+}
+
+.profileHeader p {
+  margin: 0;
+  color: var(--color-neutral-600);
+  font-size: var(--font-size-sm);
+}
+
+.tool {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 100%;
+  min-height: var(--control-height);
+  padding: var(--space-3);
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-md);
+  background: var(--color-neutral-0);
+  color: var(--color-neutral-900);
+  text-decoration: none;
+  transition: background-color var(--transition-ui), border-color var(--transition-ui);
+}
+
+.tool:hover {
+  border-color: var(--color-brand-400);
+  background: var(--color-brand-050);
+}
+
+.toolText {
+  display: grid;
+  gap: var(--space-1);
+  flex: 1;
+}
+
+.toolText > span,
+.privacy {
+  color: var(--color-neutral-600);
+  font-size: var(--font-size-sm);
+}
+
+.toolArrow {
+  flex: none;
+  color: var(--color-brand-700);
+}
+
+.privacy {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  margin-top: var(--space-3);
+  border: 1px solid var(--color-brand-200);
+  border-radius: var(--radius-md);
+  background: var(--color-brand-050);
+}
+
+.privacyIcon {
+  width: 2.25rem;
+  font-size: var(--font-size-base);
+}
+
+@media (min-width: 42rem) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 48rem) {
+  .profile {
+    scroll-margin-top: var(--space-5);
+  }
+}
+
+@media (min-width: 68rem) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.45fr);
+  }
+}
+

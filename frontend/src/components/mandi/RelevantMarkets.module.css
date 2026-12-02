@@ -1,0 +1,121 @@
+.container {
+  container-type: inline-size;
+}
+
+.list {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-md);
+  background: var(--color-neutral-50);
+  transition: border-color var(--transition-ui), background-color var(--transition-ui);
+}
+
+.row:hover,
+.row:focus-within {
+  border-color: var(--color-brand-600);
+  background: var(--color-brand-050);
+}
+
+.row:focus-within {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.marketButton,
+.marketName {
+  align-self: flex-start;
+  min-height: var(--control-height);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-brand-800);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.marketButton {
+  cursor: pointer;
+}
+
+.marketButton::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.marketButton:hover {
+  text-decoration: underline;
+}
+
+.location,
+.observed {
+  margin: 0;
+  color: var(--color-neutral-600);
+  font-size: var(--font-size-sm);
+}
+
+.price {
+  margin: var(--space-3) 0 var(--space-1);
+  color: var(--color-brand-800);
+  font-size: var(--font-size-xl);
+  font-weight: 750;
+  letter-spacing: var(--letter-spacing-heading);
+  overflow-wrap: anywhere;
+}
+
+.unit {
+  margin-left: var(--space-1);
+  color: var(--color-neutral-600);
+  font-size: var(--font-size-sm);
+  font-weight: 550;
+  letter-spacing: normal;
+}
+
+.badge {
+  align-self: flex-start;
+  margin-top: var(--space-3);
+}
+
+.footnote {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+  color: var(--color-neutral-600);
+  font-size: var(--font-size-note);
+}
+
+.footnote svg {
+  flex: none;
+  margin-top: 0.15em;
+  color: var(--color-info-700);
+  font-size: var(--font-size-base);
+}
+
+@container (min-width: 25rem) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 42rem) {
+  .list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+

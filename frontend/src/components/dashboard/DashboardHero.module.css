@@ -1,0 +1,131 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(23rem, 34vw, 28rem);
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--color-brand-900);
+  color: #fff;
+  box-shadow: var(--shadow-md);
+}
+
+.photo {
+  position: absolute;
+  z-index: -2;
+  inset: -2.25rem 0 0;
+  width: 100%;
+  height: calc(100% + 2.25rem);
+  object-fit: cover;
+  object-position: 63% 8%;
+  transform: translate3d(0, var(--hero-shift, 0px), 0);
+}
+
+.hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(9 31 22 / 98%) 0%, rgb(9 31 22 / 93%) 34%, rgb(9 31 22 / 62%) 63%, rgb(9 31 22 / 14%) 100%);
+  content: '';
+}
+
+.content {
+  max-width: 45rem;
+  padding: clamp(1.25rem, 5vw, 4rem);
+}
+
+.content h1 {
+  max-width: 12ch;
+  margin: 0 0 var(--space-4);
+  font-size: clamp(var(--font-size-3xl), 6vw, 4.85rem);
+  font-weight: 750;
+  line-height: 1.04;
+  letter-spacing: var(--letter-spacing-heading);
+  text-wrap: balance;
+}
+
+.content em {
+  color: var(--color-lime);
+  font-style: normal;
+}
+
+.content p {
+  max-width: 36ch;
+  margin: 0 0 var(--space-5);
+  color: #e7ede3;
+  font-size: clamp(var(--font-size-base), 1.6vw, var(--font-size-md));
+  line-height: 1.55;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0.65rem 0.95rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  font-weight: 720;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background-color var(--transition-ui), border-color var(--transition-ui), transform var(--transition-ui);
+}
+
+.primary {
+  background: var(--color-lime);
+  color: #14291d;
+}
+
+.primary:hover {
+  background: #e2f6aa;
+  transform: translateY(-2px);
+}
+
+.secondary {
+  border-color: rgb(255 255 255 / 48%);
+  background: rgb(17 40 28 / 66%);
+  color: #fff;
+}
+
+.secondary:hover {
+  border-color: #fff;
+  background: #294635;
+  transform: translateY(-2px);
+}
+
+.actions a:focus-visible {
+  outline-color: #fff;
+}
+
+.actions svg {
+  flex: none;
+  font-size: 1rem;
+}
+
+@media (max-width: 42rem) {
+  .hero::after {
+    background: linear-gradient(90deg, rgb(9 31 22 / 96%), rgb(9 31 22 / 87%) 58%, rgb(9 31 22 / 72%));
+  }
+
+  .photo {
+    object-position: 71% 22%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo,
+  .actions a:hover {
+    transform: none;
+  }
+}
+

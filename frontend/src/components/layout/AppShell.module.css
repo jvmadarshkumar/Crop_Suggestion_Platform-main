@@ -1,0 +1,235 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+}
+
+.sidebar {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--layout-gutter);
+  border-bottom: 1px solid var(--color-neutral-200);
+  background: var(--color-neutral-0);
+}
+
+.brandRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  color: var(--color-brand-800);
+  text-decoration: none;
+}
+
+.brandMark {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: var(--radius-md);
+  background: var(--color-brand-800);
+  color: var(--color-lime);
+  font-size: 1.55rem;
+}
+
+.brandName,
+.brandDetail {
+  display: block;
+  line-height: 1.25;
+}
+
+.brandName {
+  font-size: var(--font-size-base);
+  letter-spacing: var(--letter-spacing-heading);
+}
+
+.brandDetail {
+  color: var(--color-neutral-600);
+  font-size: var(--font-size-sm);
+}
+
+.desktopAccount {
+  display: none;
+}
+
+.nav {
+  position: fixed;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2) max(var(--space-1), env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-neutral-200);
+  background: var(--color-neutral-0);
+  box-shadow: 0 -4px 16px rgb(21 58 44 / 6%);
+}
+
+.navLink {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 3.5rem;
+  padding: var(--space-1);
+  border-radius: var(--radius-md);
+  color: var(--color-neutral-700);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color var(--transition-ui), color var(--transition-ui);
+}
+
+.navLink svg {
+  flex: none;
+  font-size: 1.3rem;
+}
+
+.navLink:hover {
+  background: var(--color-brand-050);
+  color: var(--color-brand-800);
+}
+
+.navLinkActive {
+  background: var(--color-brand-100);
+  box-shadow: inset 0 -3px var(--color-brand-600);
+  color: var(--color-brand-800);
+  font-weight: 700;
+}
+
+.workspace {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.main,
+.footer {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin-inline: auto;
+  padding-inline: var(--layout-gutter);
+}
+
+.main {
+  flex: 1;
+  padding-block: var(--space-4) var(--space-6);
+  scroll-margin-top: 5rem;
+}
+
+.route {
+  animation: route-in 180ms var(--ease-out) both;
+}
+
+.footer {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  padding-block: 0 var(--space-6);
+}
+
+.footerLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.footerLink:hover {
+  text-decoration: underline;
+}
+
+@keyframes route-in {
+  from { opacity: 0.75; transform: translateY(0.25rem); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (min-width: 48rem) {
+  .shell {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    padding-bottom: 0;
+  }
+
+  .sidebar {
+    align-self: start;
+    height: 100dvh;
+    gap: var(--space-6);
+    padding: var(--space-6) var(--space-4) var(--space-5);
+    overflow-y: auto;
+    border-bottom: 0;
+    border-right: 1px solid var(--color-neutral-200);
+  }
+
+  .brand {
+    margin-inline: var(--space-2);
+    gap: var(--space-3);
+  }
+
+  .brandName {
+    font-size: var(--font-size-md);
+  }
+
+  .mobileAccount {
+    display: none;
+  }
+
+  .desktopAccount {
+    display: block;
+    margin-top: auto;
+  }
+
+  .nav {
+    position: static;
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .navLink {
+    flex-direction: row;
+    justify-content: flex-start;
+    min-height: 3rem;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--font-size-base);
+    text-align: left;
+  }
+
+  .navLinkActive {
+    box-shadow: inset 3px 0 var(--color-brand-600);
+  }
+
+  .main {
+    padding-top: var(--space-6);
+    scroll-margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route {
+    animation: none;
+  }
+}
+
